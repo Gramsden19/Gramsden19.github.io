@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Constraint-Based Sudoku Solver | George Ramsden</title><meta name="description" content="A constraint-based Python solver using minimum-remaining-values selection, forward checking, and depth-first and breadth-first search."><link rel="stylesheet" href="/_astro/Layout.Di9lcfdN.css"></head><body> <a href="#main" class="skip">Skip to content</a> <header><div class="wrap bar"> <a class="brand" href="/"><svg width="36" height="30" viewbox="0 0 36 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 16h8l5-12 8 22 5-10h10"></path></svg>George Ramsden</a> <nav aria-label="Primary"><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/resume/">Résumé</a><a href="/#contact">Contact</a></nav> </div></header> <main id="main" class="wrap"><article class="case-study"><a href="/#projects">← Engineering projects</a> <small>Python · General Engineering · Graded coursework · Fall 2026</small><h1>Constraint-Based Sudoku Solver</h1><p class="lead">A constraint-based Python solver using minimum-remaining-values selection, forward checking, and depth-first and breadth-first search.</p> <nav class="case-nav" aria-label="Case study sections"><details><summary>Explore this case study</summary><ul><li><a href="#the-search-problem">The search problem</a></li><li><a href="#my-contribution">My contribution</a></li><li><a href="#state-representation-and-branch-selection">State representation and branch selection</a></li><li><a href="#constraint-propagation">Constraint propagation</a></li><li><a href="#traversal-choices">Traversal choices</a></li><li><a href="#documented-test-results">Documented test results</a></li><li><a href="#other-computational-coursework">Other computational coursework</a></li></ul></details></nav> <div class="case-content"><h2 id="the-search-problem">The search problem</h2>
+<p>A 9 × 9 Sudoku grid requires each row, column and 3 × 3 block to contain every digit exactly once. Instead of trying every arrangement indiscriminately, the program tracks remaining candidates, updates the constraints after a placement, and explores alternatives when a choice fails.</p>
+<h2 id="my-contribution">My contribution</h2>
+<p>Within the supplied assignment framework, I implemented six methods for cell selection, failure and goal tests, state updates, depth-first search and breadth-first search. I used minor AI assistance. The course supplied the Board framework, stack/queue helper and testing scaffolding.</p>
+<h2 id="state-representation-and-branch-selection">State representation and branch selection</h2>
+<p>Assigned cells store an integer, while empty cells hold lists of possible digits. The algorithm scans in row-major order and selects the first cell with the fewest remaining candidates, a minimum-remaining-values heuristic. This prioritizes more constrained cells and can expose dead ends earlier; it does not guarantee the smallest search tree.</p>
+<h2 id="constraint-propagation">Constraint propagation</h2>
+<figure><a class="figure-link" href="../../assets/sudoku-propagation.svg" target="_blank" rel="noopener" aria-label="Open full-size figure in a new tab"><img src="../../assets/sudoku-propagation.svg" alt="Two illustrative Sudoku boards showing candidate removal after assigning a digit" width="770" height="495"></a><figcaption>Conceptual example: after placing 5 in the selected square, 5 is removed from other candidate lists in the same row, column and block. The example is not a captured execution trace.</figcaption></figure>
+<p>Placing a digit eliminates it from unfilled peers. If a candidate list becomes empty, the branch is rejected. Each branch receives a deep copy of the board before mutation so changes to one branch do not propagate into its siblings.</p>
+<h2 id="traversal-choices">Traversal choices</h2>
+<table>
+<thead>
+<tr>
+<th>Depth-first search (DFS)</th>
+<th>Breadth-first search (BFS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Last-in, first-out stack</td>
+<td>First-in, first-out queue</td>
+</tr>
+<tr>
+<td>Follows a branch before returning to alternatives</td>
+<td>Explores states in increasing search depth</td>
+</tr>
+<tr>
+<td>Can retain fewer pending states, depending on the tree</td>
+<td>Can retain a large frontier</td>
+</tr>
+<tr>
+<td>Both use copied branch states</td>
+<td>Both use copied branch states</td>
+</tr>
+</tbody>
+</table>
+<p>An alternative implementation could undo updates when backtracking rather than copying entire boards. A queue using a deque could also avoid shifting Python list elements on front removal. Neither extension was benchmarked.</p>
+<h2 id="documented-test-results">Documented test results</h2>
+<p>The graded submission received 10/10 with all 16 recorded assertions passing.</p>
+<table>
+<thead>
+<tr>
+<th>Covered method</th>
+<th align="right">Assertions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell selection</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>Failure test</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>Goal test</td>
+<td align="right">2</td>
+</tr>
+<tr>
+<td>State updates</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>Search calls on two puzzles</td>
+<td align="right">4</td>
+</tr>
+</tbody>
+</table>
+<p>The four search assertions confirm a Board is returned, not that all Sudoku constraints hold. The goal test counts placements. A more rigorous suite should additionally validate the result, preserve initial clues, include invalid and unsatisfiable puzzles, and measure explored states and peak frontier size before comparing performance.</p>
+<h2 id="other-computational-coursework">Other computational coursework</h2>
+<p>Additional assessed work includes electrical circuit calculations and sequence operations (58/58 checks on the best located submission), room scheduling under constraints (40/40), and recursive L-system expansion and geometric bounds (51/51 on a second located attempt). These are test counts, not performance benchmarks.</p>
+<p>My additional coursework covered NumPy, Monte Carlo area estimation, Matplotlib, and text classification. The movie-review sentiment classifier has its own case study. That separate case study distinguishes reviewed implementation logic from independently verified grading and evaluation.</p></div> <a href="/#projects">← All projects</a></article></main> <footer class="wrap bar">George Ramsden<a href="#main">Back to top ↑</a></footer> </body></html>
