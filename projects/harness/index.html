@@ -1,2 +1,113 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Wire Harness Validation Board | George Ramsden</title><meta name="description" content="A proposed two-path tester for identifying wiring faults and high-resistance connections before low-voltage vehicle harnesses are installed."><link rel="stylesheet" href="/_astro/Layout.Di9lcfdN.css"></head><body> <a href="#main" class="skip">Skip to content</a> <header><div class="wrap bar"> <a class="brand" href="/"><svg width="36" height="30" viewbox="0 0 36 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 16h8l5-12 8 22 5-10h10"></path></svg>George Ramsden</a> <nav aria-label="Primary"><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/resume/">Résumé</a><a href="/#contact">Contact</a></nav> </div></header> <main id="main" class="wrap"><article class="case-study"><a href="/#projects">← Engineering projects</a> <small>Northwestern Formula Racing · Electrical team · In design · December 2026</small><h1>Wire Harness Validation Board</h1><p class="lead">A proposed two-path tester for identifying wiring faults and high-resistance connections before low-voltage vehicle harnesses are installed.</p> <nav class="case-nav" aria-label="Case study sections"><details><summary>Explore this case study</summary><ul><li><a href="#problem--requirements">Problem &amp; requirements</a></li><li><a href="#my-contribution">My contribution</a></li><li><a href="#engineering-principles">Engineering principles</a></li><li><a href="#current-status">Current status</a></li></ul></details></nav> <div class="case-content"><h2 id="problem--requirements">Problem &amp; requirements</h2><p>A harness can pass a continuity test even when a poor crimp adds unwanted series resistance. Our team is investigating a fixture that checks low-voltage harnesses before installation. The intended checks address open circuits, unintended shorts, incorrect pin mappings and high-resistance connections.</p><h2 id="my-contribution">My contribution</h2><p>I research the electrical test requirements and develop system block diagrams with teammates. The board is a shared team responsibility. I have been exploring how continuity, pin mapping and resistance measurements can be supported by separate but coordinated signal paths.</p><h2 id="engineering-principles">Engineering principles</h2><p>Continuity and mapping checks compare a detected connection with the expected pin mapping. Resistance can be estimated from a known test current and a measured voltage drop using Ohm’s law. Small resistance measurements require care with noise, offset and where the measurement is made.</p><h2 id="current-status">Current status</h2><p>As of December 2026, requirements and block-diagram work are underway. PCB layout, firmware and bench testing had not started in the documented status. The planned next step is architecture review, followed by component selection and validation.</p></div> <a href="/#projects">← All projects</a></article></main> <footer class="wrap bar">George Ramsden<a href="#main">Back to top ↑</a></footer> </body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Wire Harness Validation Board | George Ramsden</title><meta name="description" content="A proposed two-path tester for identifying wiring faults and high-resistance connections before low-voltage vehicle harnesses are installed."><link rel="stylesheet" href="/_astro/Layout.Di9lcfdN.css"></head><body> <a href="#main" class="skip">Skip to content</a> <header><div class="wrap bar"> <a class="brand" href="/"><svg width="36" height="30" viewbox="0 0 36 30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M0 16h8l5-12 8 22 5-10h10"></path></svg>George Ramsden</a> <nav aria-label="Primary"><a href="/#projects">Projects</a><a href="/#about">About</a><a href="/#experience">Experience</a><a href="/resume/">Résumé</a><a href="/#contact">Contact</a></nav> </div></header> <main id="main" class="wrap"><article class="case-study"><a href="/#projects">← Engineering projects</a> <small>Northwestern Formula Racing · Electrical team · In design · December 2026</small><h1>Wire Harness Validation Board</h1><p class="lead">A proposed two-path tester for identifying wiring faults and high-resistance connections before low-voltage vehicle harnesses are installed.</p> <nav class="case-nav" aria-label="Case study sections"><details><summary>Explore this case study</summary><ul><li><a href="#problem--requirements">Problem &amp; requirements</a></li><li><a href="#my-contribution">My contribution</a></li><li><a href="#architecture-development">Architecture development</a></li><li><a href="#proposed-system-architecture">Proposed system architecture</a></li><li><a href="#digital-path-identify-the-wiring-fault">Digital path: identify the wiring fault</a></li><li><a href="#analog-path-measure-connection-resistance">Analog path: measure connection resistance</a></li><li><a href="#embedded-control-and-reporting">Embedded control and reporting</a></li><li><a href="#planned-validation">Planned validation</a></li><li><a href="#current-status">Current status</a></li></ul></details></nav> <div class="case-content"><div class="case-keyfacts"><div><strong>Status</strong><span>Requirements and architecture</span></div><div><strong>Harness interface</strong><span>Low-voltage harnesses</span></div><div><strong>Design path</strong><span>Digital + analog verification</span></div></div>
+<h2 id="problem--requirements">Problem &amp; requirements</h2>
+<p>A harness can pass a simple continuity test even when a poor crimp adds unwanted series resistance. Our team is investigating a fixture that checks both ends of a low-voltage harness before installation.</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Design intent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harness interface</td>
+<td>Adapt to the expected harness connector and pin mapping</td>
+</tr>
+<tr>
+<td>Digital validation</td>
+<td>Detect opens, unintended shorts and incorrect pin mappings</td>
+</tr>
+<tr>
+<td>Resistance</td>
+<td>Investigate low-milliohm measurement of connected paths</td>
+</tr>
+<tr>
+<td>Operation</td>
+<td>Interchangeable test interfaces and harness-specific expected mappings</td>
+</tr>
+</tbody>
+</table>
+<p>These are proposed design requirements, not demonstrated capabilities. The tester would need enough channels to address both ends of the intended harness.</p>
+<h2 id="my-contribution">My contribution</h2>
+<p>I research the electrical test requirements and develop system block diagrams with teammates. The board is a shared team responsibility. In particular, I have been exploring how continuity, pin mapping and resistance measurements can be supported by separate but coordinated signal paths.</p>
+<h2 id="architecture-development">Architecture development</h2>
+<ol class="development-timeline">
+<li><span class="timeline-date">November 19–21</span><h3>V1 · Functional decomposition</h3><p>Separated connectivity checks from precision resistance measurement using a functional block diagram.</p></li>
+<li><span class="timeline-date">November 21–28</span><h3>V2 · Hardware block definition</h3><p>Developed the major hardware functions: channel selection, switching, signal conditioning, measurement and controller coordination.</p></li>
+<li><span class="timeline-date">November 28–30</span><h3>V3 · Interface and signal routing refinement</h3><p>Refined interface definitions and signal routing, distinguishing protection, drive and measurement paths.</p></li>
+</ol>
+<p>The design iterations document increasing architectural detail, not an implemented or tested circuit.</p>
+<h2 id="proposed-system-architecture">Proposed system architecture</h2>
+<figure><img src="/assets/harness-concept.svg" alt="Conceptual electrical connector illustration" loading="lazy"><figcaption>Public conceptual illustration; the original team diagrams are not included.</figcaption></figure><p>A proposed microcontroller coordinates channel selection and compares detected connections with expected mappings. Digital validation would require protected drive and sensing; resistance measurement would use a controlled current and voltage measurement. The exact parts and circuit implementation remain open.</p>
+<h2 id="digital-path-identify-the-wiring-fault">Digital path: identify the wiring fault</h2>
+<table>
+<thead>
+<tr>
+<th>Expected observation</th>
+<th>Actual observation</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A selected line reaches its expected end</td>
+<td>No responding pin</td>
+<td>Possible open</td>
+</tr>
+<tr>
+<td>One expected responding pin</td>
+<td>Additional response</td>
+<td>Possible short</td>
+</tr>
+<tr>
+<td>Response at the expected pin</td>
+<td>Response at a different pin</td>
+<td>Possible mismatch</td>
+</tr>
+<tr>
+<td>Expected mapping</td>
+<td>Matching responses</td>
+<td>Mapping passes; resistance still requires a separate check</td>
+</tr>
+</tbody>
+</table>
+<p>The scan drives a selected line and observes other pins, then repeats across the expected nets. A profile is essential because some harnesses legitimately connect several pins together.</p>
+<h2 id="analog-path-measure-connection-resistance">Analog path: measure connection resistance</h2>
+<p>For a known test current, the wire resistance is estimated from the drop across the sense contacts:</p>
+<p><strong>R = Vwire / I</strong>, where <strong>I = Vshunt / Rshunt</strong> if the current is monitored by a shunt.</p>
+<p>For illustration, a 10 mΩ connection carrying 100 mA would produce a 1 mV drop. Those values are hypothetical, not selected specifications or measurements. They demonstrate why ADC resolution, offset, noise, switch resistance and where the sense probes contact the harness matter.</p>
+<p>If the wire and shunt carry the same current, the two measured voltages also give <strong>Rwire = Rshunt × Vwire / Vshunt</strong>. If the sense amplifier applies gain, that gain must be accounted for when converting the ADC reading to the input voltage.</p>
+<p>The force switches must carry the test current. Their on-resistance can reduce available compliance voltage; the sense path instead prioritizes low leakage and charge injection. The ADC range, gain, reference stability and noise all affect usable resolution. Nominal bit count is not measured accuracy.</p>
+<p>A force/sense topology can reduce the effect of voltage drops in the current path, but only within the actual sensing contact boundaries. A zero or adapter-offset correction would not independently establish measurement accuracy.</p>
+<h2 id="embedded-control-and-reporting">Embedded control and reporting</h2>
+<p>A controller would load expected harness mappings, sequence the tests, classify faults and report results. An interface could present pass/fail status and resistance values, while logging could support repeatability and later analysis. These are design ideas, not implemented features.</p>
+<h2 id="planned-validation">Planned validation</h2>
+<table>
+<thead>
+<tr>
+<th>Planned check</th>
+<th>Evidence to collect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Known reference resistors</td>
+<td>Error versus reference, repeated readings and measurement conditions</td>
+</tr>
+<tr>
+<td>Shorted adapter</td>
+<td>Residual zero, repeatability across reconnects</td>
+</tr>
+<tr>
+<td>Channel comparison</td>
+<td>Spread between channels with the same reference</td>
+</tr>
+<tr>
+<td>Dummy-harness fault injection</td>
+<td>Expected versus observed fault classification, misses and false indications</td>
+</tr>
+</tbody>
+</table>
+<h2 id="current-status">Current status</h2>
+<p>I joined Northwestern Formula Racing in November 2026. As of December 2026, requirements and block-diagram work are underway. PCB layout, firmware and bench testing had not started in the documented status. Final schematics, part selection and measurement error budget remain to be resolved. The next meaningful milestone is a reviewed architecture, including drive protection, force-current budget, gain and ADC choice. A schematic and firmware are planned for preliminary design review; layout and a verification plan follow at design review. Neither milestone is claimed complete.</p></div> <a href="/#projects">← All projects</a></article></main> <footer class="wrap bar">George Ramsden<a href="#main">Back to top ↑</a></footer> </body></html>
